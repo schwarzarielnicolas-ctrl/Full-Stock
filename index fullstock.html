@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full Stock | Tienda Online</title>
+  <meta name="description" content="Full Stock: tienda online con productos seleccionados, envíos a todo el país y atención cercana." />
+  <meta name="theme-color" content="#10b981" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo" aria-hidden="true"></div><a href="#home" aria-label="Full Stock inicio"><strong>Full Stock</strong></a></div>
+      <nav aria-label="principal">
+        <a href="#productos" class="active">Productos</a>
+        <a href="#envios">Envíos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="right">
+        <button class="btn btn-ghost cart-btn" onclick="toggleCart()">🛒 Carrito <span class="badge" id="cart-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <h1>Todo lo que necesitás, en un solo lugar.</h1>
+          <p>Ofertas reales, entregas rápidas y atención humana. Bienvenido a <strong>Full Stock</strong>, tu tienda online de confianza.</p>
+          <div class="search">
+            <input id="q" type="search" placeholder="Buscar productos (ej: destornillador, auriculares)" oninput="render()" />
+            <button class="btn btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Ver productos</button>
+          </div>
+        </div>
+        <div>
+          <img src="https://dummyimage.com/800x520/0f172a/ffffff&text=Full+Stock" alt="Mosaico de productos Full Stock" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos">
+      <h2>Productos</h2>
+      <p class="sub">Catálogo de ejemplo. Reemplazá con tus productos reales o cargalos desde un JSON.</p>
+      <div class="controls">
+        <select id="cat" onchange="render()">
+          <option value="">Todas las categorías</option>
+          <option>Herramientas</option>
+          <option>Audio</option>
+          <option>Hogar</option>
+          <option>Electrónica</option>
+        </select>
+        <select id="ord" onchange="render()">
+          <option value="">Ordenar</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+          <option value="nombre">Nombre</option>
+        </select>
+      </div>
+      <div class="grid" id="products-grid"></div>
+    </section>
+
+    <!-- ENVÍOS -->
+    <section id="envios">
+      <div class="panel">
+        <h2>Envíos y entregas</h2>
+        <p class="sub">Política clara para que sepas cuándo y cómo llega tu pedido.</p>
+        <div class="two">
+          <div class="list">
+            <p>📍 <b>Retiros en punto (ubicación)</b>: se coordina por privado (WhatsApp, Instagram, etc.).</p>
+            <p>🤝 <b>Punto de encuentro</b>: también se coordina por privado.</p>
+            <p>🛵 <b>Envío por mandado</b>: depende del peso del producto, ubicación de la persona y servicio de envío.</p>
+            <p>🇦🇷 <b>Envíos a todo Argentina</b>: depende del peso, ubicación y servicio de envío.</p>
+          </div>
+          <div>
+            <p class="hint"><b>Costos:</b> solo se informan por privado porque varían según peso, ubicación y servicio de envío. Escribinos por WhatsApp o Instagram y te pasamos el valor actualizado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros">
+      <div class="panel">
+        <h2>Nosotros</h2>
+        <p class="sub">Contá la historia de Full Stock en un párrafo simple, directo y humano.</p>
+        <div class="two">
+          <div>
+            <p>Somos un grupo de estudiantes de ingeniería que ha decidido retomar y dar continuidad a una idea de negocio que en su momento quedó en pausa. Entendemos que los desafíos forman parte del camino, y creemos que la perseverancia y el trabajo en equipo son la base para alcanzar resultados significativos.  Nuestro emprendimiento se sustenta en la innovación, la responsabilidad y el compromiso con cada cliente. Por ello, ofrecemos un servicio cercano y accesible disponible en todo momento.</p>
+            <ul>
+              <li>📦 Envíos a todo el país</li>
+              <li>🔒 Pagos seguros</li>
+              <li>🤝 Postventa real</li>
+            </ul>
+          </div>
+          <div>
+            <p><b>Datos de contacto</b></p>
+            <p>Email: <a href="mailto:fullstockobera@gmail.com">fullstockobera@gmail.com</a></p>
+            <p>WhatsApp: <a href="#" id="wa-link">3764725830</a></p>
+            <p>Instagram: <a href="https://instagram.com/full.stock_obera" target="_blank" rel="noopener">@full.stock_obera</a></p>
+            <p>Dirección: Av. Siempre Viva 123, Oberá, Misiones</p>
+            <p>Horarios: Lun–Vie 9:00–18:00, Sáb 9:00–13:00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="panel">
+        <h2>Contacto</h2>
+        <p class="sub">Escribinos para pedidos mayoristas, consultas de stock o formas de pago.</p>
+        <div class="two">
+          <form id="contact-form" onsubmit="return submitForm(event)">
+            <div>
+              <label for="name">Nombre</label>
+              <input id="name" name="name" type="text" placeholder="Tu nombre" required>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="tucorreo@ejemplo.com" required>
+            </div>
+            <div>
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" placeholder="¿Qué necesitás? Detallá producto, cantidad y ciudad." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Enviar</button>
+            <p class="hint">También podés escribir por WhatsApp. Cambiá el número en el script.</p>
+          </form>
+          <div>
+            <h3>Preguntas frecuentes</h3>
+            <details><summary>¿Cómo calculan el costo de envío?</summary><p>Automáticamente por código postal y peso/volumen en el checkout.</p></details>
+            <details><summary>¿Qué medios de pago aceptan?</summary><p>Transferencia, débito/crédito y billeteras virtuales. Consultá promociones vigentes.</p></details>
+            <details><summary>¿Puedo retirar en persona?</summary><p>Sí, seleccioná “Retiro” y te avisamos cuando esté listo.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <small>© <span id="year"></span> Full Stock. Todos los derechos reservados.</small>
+      <small>Hecho con ♥ y mate bien cargado.</small>
+    </div>
+  </footer>
+
+  <!-- CARRITO MODAL SIMPLE -->
+  <div id="cart-modal" style="position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.5)">
+    <div class="panel" style="width:min(720px,90vw);max-height:80vh;overflow:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px">
+        <h3 style="margin:0">Tu carrito</h3>
+        <button class="btn btn-ghost" onclick="toggleCart()">Cerrar</button>
+      </div>
+      <div id="cart-items" class="list"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+        <strong>Total: $ <span id="cart-total">0</span></strong>
+        <button class="btn btn-primary" onclick="checkout()">Ir al checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
